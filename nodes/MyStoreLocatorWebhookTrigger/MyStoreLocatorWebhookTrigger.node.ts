@@ -48,13 +48,6 @@ export class MyStoreLocatorWebhookTrigger implements INodeType {
 		webhooks: [{ name: 'default', httpMethod: 'POST', responseMode: 'onReceived', path: 'mystorelocator' }],
 		properties: [
 			{
-				displayName:
-					'The API key needs the scope webhooks:write plus the read scope of the events (locations:read, maps:read, leads:read). Webhooks are included from the Starter plan (Starter 10, Pro 25).',
-				name: 'notice',
-				type: 'notice',
-				default: '',
-			},
-			{
 				displayName: 'Events',
 				name: 'events',
 				type: 'multiOptions',
@@ -68,7 +61,7 @@ export class MyStoreLocatorWebhookTrigger implements INodeType {
 					{ name: 'Map Published', value: 'map.published' },
 				],
 				default: ['location.created', 'location.updated'],
-				description: 'The events that start the workflow',
+				description: 'The events that start the workflow. The API key needs webhooks:write and the read scope of the selected events.',
 			},
 		],
 	};
